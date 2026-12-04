@@ -611,4 +611,32 @@ export const themes = {
         text: "text-white",
         timestampText: "text-zinc-400",
     },
+    "amethyst-mecha": {
+        author: "AI",
+        addedAt: "2026-12-05",
+        card: "bg-[#12001f] bg-gradient-to-br from-[#8e2ddc] via-[#3d007a] to-[#1c003a] shadow-[0_0_20px_rgba(156,39,232,0.55)] border border-[#9c27e8]/60",
+        avatarBorder: "border-2 border-[#ba5bec] rounded",
+        avatarFallback: "bg-[#3d007a]",
+        badge: "bg-[#12001f] text-white",
+        text: "text-[#e9dcef]",
+        timestampText: "text-[#c695e3]",
+    },
+    "white-armor": {
+        author: "AI",
+        addedAt: "2026-12-05",
+        card: "bg-gradient-to-br from-[#f4eef8] via-[#d9c7f1] to-[#8e2ddc] shadow-[0_0_20px_rgba(142,45,220,0.45)] border border-[#d0c0e0]",
+        avatarBorder: "border-2 border-[#9c27e8] rounded",
+        avatarFallback: "bg-[#d0c0e0]",
+        badge: "bg-[#3d007a] text-[#6cd5e6]",
+        text: "text-[#1c003a]",
+        timestampText: "text-[#6820a8]",
+    },
 };
+
+// A theme shows as "NEW" in pickers for one week after its addedAt date
+const NEW_THEME_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+export function isNewTheme(name: string): boolean {
+    const addedAt = (themes as Record<string, { addedAt?: string }>)[name]?.addedAt;
+    if (!addedAt) return false;
+    return Date.now() - new Date(addedAt).getTime() < NEW_THEME_WINDOW_MS;
+}

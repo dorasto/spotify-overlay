@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Check, ChevronDown, Search } from "lucide-react";
-import { themes } from "@/components/overlays/theme";
+import { themes, isNewTheme } from "@/components/overlays/theme";
 
 interface ThemeSelectProps {
     value: string;
@@ -79,7 +79,9 @@ const themeColors: Record<string, string> = {
     "glitch-red": "bg-gradient-to-r from-red-600 via-black to-red-600",
     "midnight-synth": "bg-gradient-to-br from-black to-cyan-900",
     "neon-rainbow-border": "bg-zinc-900 text-white rounded-xl border border-transparent [background:linear-gradient(#18181b,#18181b)_padding-box,conic-gradient(from_var(--border-angle),#22d3ee,#3b82f6,#a855f7,#ec4899,#f59e0b,#eab308,#84cc16,#22d3ee)_border-box] rainbow-border-speed",
-    "neon-rainbow-border-full": "bg-zinc-900 text-white rounded-xl border border-transparent [background:linear-gradient(#18181b,#18181b)_padding-box,conic-gradient(from_var(--border-angle),#22d3ee,#3b82f6,#a855f7,#ec4899,#f59e0b,#eab308,#84cc16,#22d3ee)_border-box] rainbow-border-speed"
+    "neon-rainbow-border-full": "bg-zinc-900 text-white rounded-xl border border-transparent [background:linear-gradient(#18181b,#18181b)_padding-box,conic-gradient(from_var(--border-angle),#22d3ee,#3b82f6,#a855f7,#ec4899,#f59e0b,#eab308,#84cc16,#22d3ee)_border-box] rainbow-border-speed",
+    "amethyst-mecha": "bg-gradient-to-br from-[#8e2ddc] to-[#1c003a]",
+    "white-armor": "bg-gradient-to-br from-[#f4eef8] to-[#8e2ddc]",
 };
 
 export function ThemeSelect({ value, onValueChange }: ThemeSelectProps) {
@@ -155,6 +157,11 @@ export function ThemeSelect({ value, onValueChange }: ThemeSelectProps) {
                             >
                                 <div className={cn("h-4 w-4 rounded", themeColors[themeName] || "bg-gray-500")} />
                                 <span className="flex-1">{themeName}</span>
+                                {isNewTheme(themeName) && (
+                                    <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#c46be0]">
+                                        New
+                                    </span>
+                                )}
                                 <span className="text-xs text-gray-500">{theme.author}</span>
                                 {value === themeName && <Check className="h-4 w-4 text-emerald-400" />}
                             </button>
