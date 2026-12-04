@@ -87,7 +87,7 @@ jobs:
 
             - name: Login to GitHub Container Registry
 
-              run: echo ${{ secrets.GHCR_LOGIN }} | docker login ghcr.io -u doras-to-admin --password-stdin
+              run: echo ${{ secrets.ORG_GHCR_PAT }} | docker login ghcr.io -u doras-to-admin --password-stdin
 
             - name: Set up Docker Buildx
               uses: docker/setup-buildx-action@v3
@@ -116,7 +116,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: Login to GitHub Container Registry
-              run: echo ${{ secrets.GHCR_LOGIN }} | docker login ghcr.io -u doras-to-admin --password-stdin
+              run: echo ${{ secrets.ORG_GHCR_PAT }} | docker login ghcr.io -u doras-to-admin --password-stdin
 
             - name: Set up QEMU
               uses: docker/setup-qemu-action@v3
@@ -145,7 +145,7 @@ jobs:
         name: Create and push multi-arch manifest
         steps:
             - name: Login to GitHub Container Registry
-              run: echo ${{ secrets.GHCR_LOGIN }} | docker login ghcr.io -u doras-to-admin --password-stdin
+              run: echo ${{ secrets.ORG_GHCR_PAT }} | docker login ghcr.io -u doras-to-admin --password-stdin
 
             - name: Create manifest list and push
               run: |
